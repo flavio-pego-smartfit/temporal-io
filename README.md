@@ -32,10 +32,17 @@ Temporalio gem version: x.y.z
 
 ## Interactive shell
 
+### Initialize a worker
+```bash
+docker compose exec ruby-app ruby worker.rb
+```
+
+### Execute a Workflow
 ```bash
 docker compose exec ruby-app sh
-# inside container
-bundle exec irb -r temporalio
+
+#Inside the container
+bundle exec ruby execute_workflow.rb
 ```
 
 ## Notes
