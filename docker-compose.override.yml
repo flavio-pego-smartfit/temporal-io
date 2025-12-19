@@ -1,0 +1,5 @@
+version: "3.9"
+services:
+  temporal:
+    volumes:
+      - ./localconfig/dynamicconfig:/etc/temporal/config/dynamicconfig:ro

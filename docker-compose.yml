@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  temporal-postgres:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: temporal
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  temporal:
+    image: temporalio/auto-setup:latest
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=temporal
+      - POSTGRES_SEEDS=temporal-postgres
+      #- DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development.yaml
+    ports:
+      - "7233:7233"
+    depends_on:
+      temporal-postgres:
+        condition: service_healthy
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    ports:
+      - "8080:8080"
+    depends_on:
+      - temporal
+
+  ruby-app:
+    build:
+      context: ./ruby
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - ./ruby/app:/app
+      - bundle:/usr/local/bundle
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - BUNDLE_PATH=/usr/local/bundle
+    depends_on:
+      - temporal
+    command: sh -lc "bundle install && sleep infinity"
+
+volumes:
+  bundle: {}

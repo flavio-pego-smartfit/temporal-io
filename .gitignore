@@ -1,0 +1,11 @@
+/.bundle/
+/vendor/bundle/
+log/
+tmp/
+*.log
+*.gem
+.ruby-version
+.ruby-gemset
+node_modules/
+**/.DS_Store
+**/Thumbs.db

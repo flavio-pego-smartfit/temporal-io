@@ -1,0 +1,21 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    bigdecimal (4.0.1)
+    google-protobuf (4.33.2-x86_64-linux-musl)
+      bigdecimal
+      rake (>= 13)
+    logger (1.7.0)
+    rake (13.3.1)
+    temporalio (1.1.0-x86_64-linux-musl)
+      google-protobuf (>= 3.25.0)
+      logger
+
+PLATFORMS
+  x86_64-linux-musl
+
+DEPENDENCIES
+  temporalio
+
+BUNDLED WITH
+   2.4.19
