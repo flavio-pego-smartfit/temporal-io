@@ -34,7 +34,7 @@ Temporalio gem version: x.y.z
 
 ### Initialize a worker
 ```bash
-docker compose exec ruby-app ruby worker.rb
+docker compose exec ruby-app ruby /app/worker.rb
 ```
 
 ### Execute a Workflow
@@ -42,7 +42,7 @@ docker compose exec ruby-app ruby worker.rb
 docker compose exec ruby-app sh
 
 #Inside the container
-bundle exec ruby execute_workflow.rb
+bundle exec ruby /app/execute_workflow.rb
 ```
 
 ## Notes
